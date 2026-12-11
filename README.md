@@ -83,6 +83,7 @@ For more information, see [Configuring the ESLint Plugin](configuring.md)
 1. [_.fill](#_fill)
 1. [_.find](#_find)
 1. [_.findIndex](#_findindex)
+1. [_.findLast / _.findLastIndex](#_findlast--_findlastindex)
 1. [_.first](#_first)
 1. [_.flatten](#_flatten)
 1. [_.flattenDeep](#_flattendeep)
@@ -488,6 +489,32 @@ Returns the index of the first element in the array that satisfies the provided 
 ![Chrome][chrome-image] | ![Edge][edge-image] | ![Firefox][firefox-image] | ![IE][ie-image] | ![Opera][opera-image] | ![Safari][safari-image]
 :-: | :-: | :-: | :-: | :-: | :-: |
   45.0 ✔ | ✔ | 25.0 ✔ |  ✖  |  32.0 ✔ |  7.1 ✔ |
+
+**[⬆ back to top](#quick-links)**
+
+### _.findLast / _.findLastIndex
+
+Search an array from right to left. `findLast` returns the last matching
+element or `undefined`; `findLastIndex` returns its index or `-1`.
+
+```js
+const scores = [2, 8, 3, 10, 4]
+const isHigh = score => score >= 8
+
+// Lodash
+_.findLast(scores, isHigh) // 10
+_.findLastIndex(scores, isHigh) // 3
+
+// Native
+scores.findLast(isHigh) // 10
+scores.findLastIndex(isHigh) // 3
+```
+
+These are ES2023 methods. Check support for
+[`findLast`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLast#browser_compatibility)
+and [`findLastIndex`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/findLastIndex#browser_compatibility)
+in your target runtimes. The native methods take a predicate function, not
+Lodash iteratee shorthand or Lodash's optional starting index.
 
 **[⬆ back to top](#quick-links)**
 

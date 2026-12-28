@@ -1962,7 +1962,9 @@ isFunction(123);
 
 ### _.debounce
 
-Create a new function that calls `func` with `thisArg` and `args`.
+By default, each call restarts the timer. After `wait` milliseconds without another call, `func` runs with the last call's `this` and arguments. Pass `true` for `immediate` to run only at the start of each burst instead.
+
+The function returned by this example has no `cancel()` or `flush()` method. In the resize example below, removing the listener still leaves a pending layout update scheduled. Keep Lodash's `_.debounce` if you need to discard that update with `cancel()` or run it immediately with `flush()`.
 
   ```js
   function debounce(func, wait, immediate) {
